@@ -11,3 +11,6 @@ build
 out
 app/lib
 app/testlib
+
+# Ignore .dict
+*.dict

@@ -1,12 +1,13 @@
 package com.wansi.eems;
 
-public class Main {
-    public String getGreeting() {
-        // return null;
-        return "Hello World!";
-    }
+import io.javalin.Javalin;
 
-    public static void main(String[] args) {
-        System.out.println(new Main().getGreeting());
-    }
+public class Main {
+  public static void main(String[] args) {
+    Javalin.create(
+            config -> {
+              config.routes.get("/", ctx -> ctx.result("Javalin OK"));
+            })
+        .start(7070);
+  }
 }
