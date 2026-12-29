@@ -7,12 +7,15 @@ repositories {
 }
 
 dependencies {
-    // Javalin web framework
+    implementation("org.slf4j:slf4j-simple:2.0.20")
+
+    // Javalin web framework + Thymeleaf templating
     implementation(platform("io.javalin:javalin-bom:7.3.0"))
     implementation("io.javalin:javalin")
-    implementation("io.javalin:javalin-rendering-jte")
-    implementation("org.slf4j:slf4j-simple:2.0.20")
+    implementation("io.javalin:javalin-rendering-thymeleaf")
+    implementation("org.thymeleaf:thymeleaf:3.1.8.RELEASE")
     testImplementation("io.javalin:javalin-testtools")
+    testImplementation("org.thymeleaf.testing:thymeleaf-testing:3.1.8.RELEASE")
 
     // Database utilities
     implementation("org.jdbi:jdbi3-core:3.56.0")

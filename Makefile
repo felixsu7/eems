@@ -3,7 +3,7 @@
 
 SHELL := $(shell command -v bash)
 .SHELLFLAGS := -eu -o pipefail -c
-.PHONY: build test-build run precompile-jte test full-test format dict dict-methods jdk-dict verify clean deep-clean
+.PHONY: build test-build run test full-test format dict dict-methods jdk-dict verify clean deep-clean
 
 ### FLAGS
 
@@ -203,10 +203,6 @@ app/lib:
 app/testlib:
 	./gradlew $(GRADLE_FLAGS) copyTestDeps
 
-$(SCRIPT_OUT_DIR)/PrecompileJte.class: app/lib
-	@mkdir -p $(SCRIPT_OUT_DIR)
-	javac -cp "$(OUT_DIR):$(APP_LIB_DIR)" -d $(SCRIPT_OUT_DIR) $(SCRIPT_SRC_DIR)/PrecompileJte.java
-
 $(SCRIPT_OUT_DIR)/TestRunner.class: app/testlib
 	@mkdir -p $(SCRIPT_OUT_DIR)
 	javac -cp "$(TEST_LIB_DIR)" -d $(SCRIPT_OUT_DIR) $(SCRIPT_SRC_DIR)/TestRunner.java
@@ -250,10 +246,6 @@ test-build: app/testlib build
 # ./scripts/run.sh is better
 run: build
 	@java -cp "$(APP_OUT_DIR):$(APP_LIB_DIR)" "$(APP_CLASS)"
-
-# Good for immediately verifying the .jte templates.
-precompile-jte: $(SCRIPT_OUT_DIR)/PrecompileJte.class
-	@java -cp "$(APP_OUT_DIR):$(APP_LIB_DIR):$(SCRIPT_OUT_DIR)" PrecompileJte
 
 test: test-build $(SCRIPT_OUT_DIR)/TestRunner.class
 	@java -cp "$(APP_OUT_DIR):$(TEST_OUT_DIR):$(SCRIPT_OUT_DIR):$(TEST_LIB_DIR)" TestRunner $(TEST_OUT_DIR)
@@ -314,8 +306,6 @@ verify:
 clean:
 	rm -rf $(APP_OUT_DIR)
 	rm -rf $(TEST_OUT_DIR)
-	rm -rf out/jte-classes
-	rm -rf out/precompiled-jte-classes
 	rm -rf build
 
 deep-clean: clean
