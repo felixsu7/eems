@@ -12,5 +12,6 @@ out
 app/lib
 app/testlib
 
-# Ignore .dict
+# Ignore .dict files which are used for autocompletions
 *.dict
+
