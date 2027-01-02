@@ -62,6 +62,7 @@ public final class Main {
                   });
 
               config.routes.get("/", ctx -> ctx.render("index.html"));
+              config.routes.get("/dashboard", ctx -> ctx.render("dashboard.html"));
             })
         .start("0.0.0.0", 7070);
   }

@@ -15,30 +15,38 @@
 
 <body>
     <main class="container">
-        <nav>
-            <ul>
-                <li><strong>Acme Corp</strong></li>
-            </ul>
-            <ul>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Products</a></li>
-            </ul>
-        </nav>
-        <form>
-            <fieldset>
-                <label>
-                    First name
-                    <input name="first_name" placeholder="First name" autocomplete="given-name" />
-                </label>
-                <label>
-                    Email
-                    <input type="email" name="email" placeholder="Email" autocomplete="email" />
-                </label>
-            </fieldset>
-
-            <input type="submit" value="Subscribe" />
-        </form>
+        <span align="center">
+            <h1>EEMS <b>Dashboard</b></h1>
+        </span>
+        <span align="center">
+            <p><i>Demostration of the EEMS.</i></p>
+        </span>
+        <br />
+        <article>
+            <h2>Welcome!</h2>
+            Please enter your account credentials to access all of our services.
+            <a href="/signup">Don't have an account yet?</a>
+            <hr />
+            <form>
+                <fieldset>
+                    <label for="username">
+                        Username
+                        <input name="username" placeholder="Enter your username" />
+                    </label>
+                    <label for="password">
+                        Password
+                        <input type="password" name="password" placeholder="************" />
+                    </label>
+                    <label for="remember">
+                        <input type="checkbox" name="remember" />
+                        Remember this device
+                    </label>
+                    <a href="/forgot_password">Forgot your password?</a>
+                </fieldset>
+                <hr />
+                <input type="submit" value="Log In">
+            </form>
+        </article>
     </main>
 </body>
 
