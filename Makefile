@@ -25,177 +25,25 @@ APP_OUT_DIR := out/app
 TEST_OUT_DIR := out/test
 SCRIPT_OUT_DIR := out/scripts
 
-### CLASSES INCLUDED IN .java.dict
-## .java.dict is a file containing all library classes and fields/methods from specified classes.
-## .jdk.dict is like that but from the JDK and only classes.
-## Why? jdtls is heavy.
+ASSETS_DIR := app/src/main/resources/assets
+HTMX_VERSION := 4.0.2
+ALPINE_VERSION := 3.17.6
+PICO_VERSION := 2
 
-DICT_CLASSES := \
-	'java.net.http.HttpRequest$$BodyPublishers' \
-	'java.net.http.HttpRequest$$Builder' \
-	'java.net.http.HttpResponse$$BodyHandlers' \
-	'java.util.Base64$$Decoder' \
-	'java.util.Base64$$Encoder' \
-	'java.util.Map$$Entry' \
-	'org.mockito.BDDMockito$$BDDMyOngoingStubbing' \
-	'org.mockito.BDDMockito$$BDDStubber' \
-	'org.mockito.BDDMockito$$Then' \
-	com.fasterxml.jackson.databind.DeserializationFeature \
-	com.fasterxml.jackson.databind.JsonNode \
-	com.fasterxml.jackson.databind.ObjectMapper \
-	com.fasterxml.jackson.databind.SerializationFeature \
-	com.fasterxml.jackson.databind.node.ArrayNode \
-	com.fasterxml.jackson.databind.node.ObjectNode \
-	com.password4j.Argon2Function \
-	com.password4j.BcryptFunction \
-	com.password4j.Hash \
-	com.password4j.HashBuilder \
-	com.password4j.HashChecker \
-	com.password4j.HashingFunction \
-	com.password4j.PBKDF2Function \
-	com.password4j.Password \
-	com.password4j.PepperGenerator \
-	com.password4j.SaltGenerator \
-	com.password4j.SaltOption \
-	com.password4j.ScryptFunction \
-	com.password4j.SecureString \
-	com.password4j.types.Argon2 \
-	com.password4j.types.Bcrypt \
-	com.zaxxer.hikari.HikariConfig \
-	com.zaxxer.hikari.HikariDataSource \
-	io.javalin.Javalin \
-	io.javalin.config.JavalinConfig \
-	io.javalin.http.ContentType \
-	io.javalin.http.Context \
-	io.javalin.http.HttpStatus \
-	io.javalin.testtools.HttpClient \
-	io.javalin.testtools.JavalinTest \
-	io.javalin.websocket.WsCloseContext \
-	io.javalin.websocket.WsConfig \
-	io.javalin.websocket.WsConnectContext \
-	io.javalin.websocket.WsMessageContext \
-	java.io.BufferedReader \
-	java.io.ByteArrayOutputStream \
-	java.io.InputStream \
-	java.io.OutputStream \
-	java.lang.Character \
-	java.lang.Double \
-	java.lang.Integer \
-	java.lang.Long \
-	java.lang.Math \
-	java.lang.String \
-	java.lang.StringBuilder \
-	java.lang.System \
-	java.lang.Thread \
-	java.math.RoundingMode \
-	java.net.URI \
-	java.net.URLDecoder \
-	java.net.URLEncoder \
-	java.net.http.HttpClient \
-	java.net.http.HttpHeaders \
-	java.net.http.HttpRequest \
-	java.net.http.HttpResponse \
-	java.nio.ByteBuffer \
-	java.nio.ByteOrder \
-	java.nio.charset.StandardCharsets \
-	java.nio.file.Files \
-	java.nio.file.LinkOption \
-	java.nio.file.Path \
-	java.nio.file.StandardCopyOption \
-	java.nio.file.StandardOpenOption \
-	java.sql.Connection \
-	java.sql.PreparedStatement \
-	java.sql.ResultSet \
-	java.sql.Types \
-	java.time.DayOfWeek \
-	java.time.Duration \
-	java.time.Instant \
-	java.time.LocalDate \
-	java.time.LocalDateTime \
-	java.time.Month \
-	java.time.format.DateTimeFormatter \
-	java.time.temporal.ChronoUnit \
-	java.util.ArrayDeque \
-	java.util.Arrays \
-	java.util.Base64 \
-	java.util.BitSet \
-	java.util.Collection \
-	java.util.Collections \
-	java.util.Comparator \
-	java.util.EnumSet \
-	java.util.HexFormat \
-	java.util.List \
-	java.util.Locale \
-	java.util.Map \
-	java.util.Objects \
-	java.util.Optional \
-	java.util.Properties \
-	java.util.Scanner \
-	java.util.Set \
-	java.util.TreeMap \
-	java.util.TreeSet \
-	java.util.UUID \
-	java.util.concurrent.CompletableFuture \
-	java.util.concurrent.ConcurrentHashMap \
-	java.util.concurrent.CountDownLatch \
-	java.util.concurrent.ExecutorService \
-	java.util.concurrent.Executors \
-	java.util.concurrent.TimeUnit \
-	java.util.concurrent.atomic.AtomicBoolean \
-	java.util.concurrent.atomic.AtomicInteger \
-	java.util.concurrent.atomic.AtomicReference \
-	java.util.concurrent.locks.ReentrantLock \
-	java.util.regex.Matcher \
-	java.util.regex.Pattern \
-	java.util.stream.Collectors \
-	java.util.stream.Stream \
-	org.assertj.core.api.AbstractAssert \
-	org.assertj.core.api.AbstractBooleanAssert \
-	org.assertj.core.api.AbstractCharSequenceAssert \
-	org.assertj.core.api.AbstractIntegerAssert \
-	org.assertj.core.api.AbstractIterableAssert \
-	org.assertj.core.api.AbstractListAssert \
-	org.assertj.core.api.AbstractLongAssert \
-	org.assertj.core.api.AbstractMapAssert \
-	org.assertj.core.api.AbstractObjectAssert \
-	org.assertj.core.api.AbstractOptionalAssert \
-	org.assertj.core.api.AbstractStringAssert \
-	org.assertj.core.api.AbstractThrowableAssert \
-	org.assertj.core.api.Assertions \
-	org.assertj.core.api.InstanceOfAssertFactories \
-	org.assertj.core.api.MapAssert \
-	org.assertj.core.api.SoftAssertions \
-	org.assertj.core.api.ThrowableAssert \
-	org.jdbi.v3.core.Handle \
-	org.jdbi.v3.core.Jdbi \
-	org.jdbi.v3.core.result.ResultBearing \
-	org.jdbi.v3.core.statement.Query \
-	org.jdbi.v3.core.statement.SqlStatement \
-	org.jdbi.v3.core.statement.Update \
-	org.junit.jupiter.api.Assertions \
-	org.junit.jupiter.api.Assumptions \
-	org.mockito.AdditionalAnswers \
-	org.mockito.Answers \
-	org.mockito.ArgumentCaptor \
-	org.mockito.ArgumentMatchers \
-	org.mockito.BDDMockito \
-	org.mockito.InOrder \
-	org.mockito.MockSettings \
-	org.mockito.MockedConstruction \
-	org.mockito.MockedStatic \
-	org.mockito.MockingDetails \
-	org.mockito.Mockito \
-	org.mockito.MockitoAnnotations \
-	org.mockito.quality.Strictness \
-	org.mockito.stubbing.BaseStubber \
-	org.mockito.stubbing.LenientStubber \
-	org.mockito.stubbing.OngoingStubbing \
-	org.mockito.stubbing.Stubber \
-	org.slf4j.Logger \
-	org.slf4j.LoggerFactory \
-	org.slf4j.event.Level
 
 ### FILE DEPENDENCIES
+
+$(ASSETS_DIR)/htmx.min.js:
+	@mkdir -p $(ASSETS_DIR)
+	wget https://github.com/bigskysoftware/htmx/releases/download/v$(HTMX_VERSION)/htmx.min.js -O $(ASSETS_DIR)/htmx.min.js
+
+$(ASSETS_DIR)/alpine.min.js:
+	@mkdir -p $(ASSETS_DIR)
+	wget https://cdn.jsdelivr.net/npm/alpinejs@$(ALPINE_VERSION)/dist/cdn.min.js -O $(ASSETS_DIR)/alpine.min.js
+
+$(ASSETS_DIR)/pico.min.css:
+	@mkdir -p $(ASSETS_DIR)
+	wget https://cdn.jsdelivr.net/npm/@picocss/pico@$(PICO_VERSION)/css/pico.min.css -O $(ASSETS_DIR)/pico.min.css
 
 app/lib:
 	./gradlew $(GRADLE_FLAGS) copyDeps
@@ -219,7 +67,7 @@ APP_SRCS := $(shell [ -d $(APP_SRC_DIR) ] && find $(APP_SRC_DIR) -type f -name '
 TEST_SRCS := $(shell [ -d $(TEST_SRC_DIR) ] && find $(TEST_SRC_DIR) -type f -name '*.java' || true)
 
 
-build: app/lib
+build: app/lib $(ASSETS_DIR)/htmx.min.js $(ASSETS_DIR)/alpine.min.js $(ASSETS_DIR)/pico.min.css
 	@mkdir -p $(APP_OUT_DIR)
 	@stale=(); \
 		for f in $(APP_SRCS); do \
@@ -266,13 +114,6 @@ dict:
 			[ -f "$$j" ] || continue; \
 			jar tf "$$j" | awk '/\.class$$/ && !/module-info\.class$$/ && !/package-info\.class$$/ && !/\$$/ { sub(/\.class$$/, ""); gsub(/\//, "."); print $$0 }'; \
 		done; \
-	} | LC_ALL=C sort -u > .java.dict.tmp && mv .java.dict.tmp .java.dict
-
-dict-methods:
-	@{ \
-		if [ -f .java.dict ]; then cat .java.dict; fi; \
-		javap -cp "$(APP_LIB_DIR):$(TEST_LIB_DIR)" -public $(DICT_CLASSES) \
-			| awk '/^[[:space:]]+/ && /;[[:space:]]*$$/ { line = $$0; sub(/[[:space:]]*=.*$$/, "", line); if (line ~ /\{/) next; if (line ~ /\(/) { if (match(line, /[[:alnum:]_]+\(/)) print substr(line, RSTART, RLENGTH - 1) } else { sub(/;[[:space:]]*$$/, "", line); if (match(line, /[[:alnum:]_]+$$/)) print substr(line, RSTART, RLENGTH) } }'; \
 	} | LC_ALL=C sort -u > .java.dict.tmp && mv .java.dict.tmp .java.dict
 
 jdk-dict:

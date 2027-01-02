@@ -1,17 +1,45 @@
-<!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>Items</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="">
+    <title>EEMS</title>
+    <script src="assets/app.js"></script>
+    <link rel="stylesheet" href="assets/pico.min.css">
+    <script defer src="assets/htmx.min.js"></script>
+    <script defer src="assets/alpine.min.js"></script>
 </head>
+
 <body>
-  <h1 data-th-text="'Items (' + ${items.size()} + ')'">Items (0)</h1>
+    <main class="container">
+        <nav>
+            <ul>
+                <li><strong>Acme Corp</strong></li>
+            </ul>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Products</a></li>
+            </ul>
+        </nav>
+        <form>
+            <fieldset>
+                <label>
+                    First name
+                    <input name="first_name" placeholder="First name" autocomplete="given-name" />
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email" placeholder="Email" autocomplete="email" />
+                </label>
+            </fieldset>
 
-  <p data-th-if="${items.isEmpty()}">No items yet.</p>
-
-  <ul data-th-fragment="item-list" data-th-unless="${items.isEmpty()}">
-    <li data-th-each="item : ${items}"
-        data-th-text="|#${item.id()}: ${item.label()}|">#1: Placeholder</li>
-  </ul>
+            <input type="submit" value="Subscribe" />
+        </form>
+    </main>
 </body>
+
 </html>
